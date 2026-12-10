@@ -1,0 +1,15 @@
+{
+  "name": "ai-ops-expert",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "舆情哨兵 AI 运营专家：主动讲解、知识库答疑、会议纪要",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node scripts/selftest.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "preview:static": "node scripts/build-static.mjs && node scripts/serve-static.mjs",
+    "tts": ".tts\\env\\Scripts\\python.exe scripts\\local_tts.py --device auto --checkpoint .tts\\models\\qwen3-tts"
+  },
+  "engines": { "node": ">=18" }
+}

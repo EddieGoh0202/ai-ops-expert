@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>舆情哨兵 · AI 运营专家</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot" id="voiceDot"></span><b>舆情哨兵</b><span class="sub">AI 运营专家</span></div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="guide">产品讲解</button>
+    <button class="tab" data-tab="meeting">会议纪要</button>
+    <button class="tab" data-tab="kb">知识库</button>
+  </nav>
+  <div class="status" id="status">加载中…</div>
+</header>
+
+<main>
+  <section class="pane active" id="pane-guide">
+    <aside class="side">
+      <div class="panel avatar-card" id="avatarCard">
+        <div class="avatar">
+          <svg viewBox="0 0 96 96" role="img" aria-label="数字讲解员头像">
+            <defs>
+              <linearGradient id="faceG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#12a06a"/><stop offset="1" stop-color="#0b5f3e"/>
+              </linearGradient>
+            </defs>
+            <circle cx="48" cy="48" r="45" fill="url(#faceG)"/>
+            <circle cx="33" cy="41" r="4.6" fill="#fff"/>
+            <circle cx="63" cy="41" r="4.6" fill="#fff"/>
+            <rect class="mouth" x="36" y="61" width="24" height="6" rx="3" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="who">
+          <b>小卫</b>
+          <span>舆情哨兵 · AI 运营专家</span>
+        </div>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="panel lesson-picker">
+        <h3>选择讲解内容</h3>
+        <label for="lessonMode">讲解方式</label>
+        <select id="lessonMode" disabled>
+          <option value="full">完整讲解</option>
+          <option value="chapter">按章节讲解</option>
+          <option value="feature">按功能点讲解</option>
+        </select>
+        <div id="lessonTargetWrap" hidden>
+          <label for="lessonTarget" id="lessonTargetLabel">选择章节</label>
+          <select id="lessonTarget"></select>
+        </div>
+        <p id="lessonHint">从产品定位开始，连续讲完全部章节。</p>
+        <button id="btnStart" class="primary" disabled>开始讲解</button>
+        <button id="btnExport" class="ghost">导出培训记录</button>
+      </div>
+
+      <details class="panel voice-settings">
+        <summary>专属音色</summary>
+        <p id="cloneStatus" role="status">正在检查本地语音模型…</p>
+        <button id="cloneCheck" type="button">检查模型</button>
+        <label><input id="cloneConsent" type="checkbox"> 这是我的声音，我同意仅在本机合成讲解与答疑。录音不会保存到项目文件，刷新或撤销会清除本页样本。</label>
+        <p>请按原文朗读，保持环境安静。录音至少 3 秒，20 秒后自动停止。</p>
+        <blockquote id="clonePrompt"></blockquote>
+        <div class="playback-actions">
+          <button id="cloneRecord" type="button" disabled>开始录音</button>
+          <button id="clonePreview" type="button" disabled>试听</button>
+          <button id="cloneUse" type="button" disabled>启用讲解</button>
+          <button id="cloneClear" type="button" disabled>撤销并清除</button>
+        </div>
+      </details>
+
+      <div class="panel points" id="pointsPanel" hidden>
+        <div class="panel-h"><h3>本页要点</h3></div>
+        <ul id="pointList"></ul>
+        <p class="demo" id="demoHint"></p>
+      </div>
+    </aside>
+    <div class="chat">
+      <div class="playback">
+        <p id="playbackState" role="status">正在加载讲解目录…</p>
+        <div class="playback-actions">
+          <button id="btnPause" type="button" disabled>暂停</button>
+          <button id="btnNext" type="button" disabled>下一章</button>
+          <label class="chk"><input type="checkbox" id="ttsOn" checked> 语音播报</label>
+        </div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="suggest" id="suggest"></div>
+      <form class="ask" id="askForm">
+        <button type="button" id="btnMic" title="语音提问" aria-label="语音提问">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" fill="currentColor"/>
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <input id="askInput" placeholder="随时打断提问，例如：AI 研判准不准？" autocomplete="off">
+        <button class="primary" type="submit">发送</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-meeting">
+    <div class="col">
+      <div class="row"><h3>会议转写</h3><button id="btnSample" class="ghost">载入示例</button></div>
+      <textarea id="transcript" placeholder="粘贴会议转写，建议每行「姓名：发言内容」"></textarea>
+      <button id="btnSummarize" class="primary">生成纪要</button>
+    </div>
+    <div class="col">
+      <div class="row"><h3>会议纪要</h3><button id="btnCopy" class="ghost">复制</button></div>
+      <div id="minutes" class="md empty">生成后显示在这里</div>
+    </div>
+  </section>
+
+  <section class="pane" id="pane-kb">
+    <div class="col wide kb-library">
+      <header>
+        <h2>舆情哨兵使用指南</h2>
+        <p>按模块查操作步骤，也可以切换到知识条目查产品口径。</p>
+      </header>
+      <div class="kb-controls">
+        <label>内容类型
+          <select id="kbKind"><option value="guides">使用指南</option><option value="entries">知识条目</option></select>
+        </label>
+        <label id="kbModuleControl">产品模块
+          <select id="kbModule"><option value="">全部模块</option></select>
+        </label>
+        <label>搜索
+          <input id="kbQuery" type="search" placeholder="例如：创建监测方案" maxlength="100">
+        </label>
+      </div>
+      <p id="kbStatus" role="status"></p>
+      <div id="kbList"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

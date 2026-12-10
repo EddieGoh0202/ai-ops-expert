@@ -1,0 +1,28 @@
+# 运行时产物
+output/
+tmp/
+dist/
+*.log
+.env
+.env.*
+
+# 本地大模型与音色环境（约 6.5GB，不入库）
+.tts/
+
+# 工具与索引缓存
+.wiscode/
+.codegraph/
+.tmp-*
+
+# 内部资料：原始产品文档、真实界面截图、抓取脚本，不随仓库分发
+*产品全功能讲解内容.txt
+public/shots/
+scripts/obu*.mjs
+
+# 系统
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 依赖（本项目零依赖，保留兜底）
+node_modules/
